@@ -1,0 +1,1071 @@
+<!--
+templateType: blog
+isAvailableForNewContent: true
+label: Blog Post TPG with Agent R Option
+-->
+
+{% extends "./layouts/base.html" %}
+
+{# Check if this is an Agent R post - using custom property #}
+{% boolean "is_agent_r" label="Enable Agent R Theme", value=false, export_to_template_context=true %}
+
+{# CRITICAL FIX: Get the actual value #}
+{% set is_agent_r = widget_data.is_agent_r.value %}
+
+{# Agent R Custom Fields - Only declare when Agent R is enabled #}
+{% if is_agent_r == true %}
+  {% text "mission_number" label="Mission Number", value="004", export_to_template_context=true %}
+  {% text "subtitle" label="Subtitle (Blue Text)", value="", export_to_template_context=true %}
+  {% choice "subtitle_color" label="Subtitle Color", value="blue", choices="blue,red,green,orange,purple", export_to_template_context=true %}
+  {% choice "description_color" label="Description Line Color", value="grey", choices="grey,blue,red,green,white", export_to_template_context=true %}
+  {% text "description_line" label="Description Line (Grey Text)", value="", export_to_template_context=true %}
+  {% text "status_text" label="Status Text", value="PSYCHOLOGICAL OPS", export_to_template_context=true %}
+  {% text "transmission_date" label="Transmission Date", value="", export_to_template_context=true %}
+  {% boolean "urgent_status" label="Make Status Blink?", value=false, export_to_template_context=true %}
+  {% choice "priority_level" label="Priority Level", value="EXTREME", choices="CRITICAL,EXTREME,HIGH", export_to_template_context=true %}
+  {% text "category" label="Category", value="HUMAN RESOURCES", export_to_template_context=true %}
+  {% text "read_time" label="Read Time", value="9 MIN", export_to_template_context=true %}
+  {% choice "clearance_level" label="Clearance Level", value="5", choices="3,4,5", export_to_template_context=true %}
+  {% text "cta_headline" label="CTA Headline", value="Master the Human Factor First", export_to_template_context=true %}
+  {% text "cta_subheadline" label="CTA Subheadline", value="Get the psychology playbook that guarantees 100% team buy-in", export_to_template_context=true %}
+  {% text "cta_primary_text" label="Primary Button Text", value="GET TEAM READINESS ASSESSMENT →", export_to_template_context=true %}
+  {% text "cta_primary_url" label="Primary Button URL", value="https://www.pedowitzgroup.com/ai-assessment", export_to_template_context=true %}
+  {% text "cta_secondary_text" label="Secondary Button Text", value="ACCESS PSYCHOLOGY PROTOCOL →", export_to_template_context=true %}
+  {% text "cta_secondary_url" label="Secondary Button URL", value="https://www.pedowitzgroup.com/agentic-ai", export_to_template_context=true %}
+{% endif %}
+
+{% block template_stylesheets %}
+  {% if is_agent_r != true %}
+    <!-- Only load original template CSS when NOT using Agent R -->
+    <link type="text/css" rel="stylesheet" href="{{ get_asset_url('../css/templates/_blog.css') }}">
+  {% endif %}
+  
+  {% if is_agent_r == true %}
+  <!-- Agent R Styles ACTIVE -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Agent R Dark Theme Styles - Only load when is_agent_r is TRUE */
+    /* COMPREHENSIVE CSS RESET - Override ALL legacy styles */
+    body.agent-r-active,
+    body.agent-r-active *,
+    body.agent-r-active *::before,
+    body.agent-r-active *::after {
+      all: unset !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: none !important;
+      color: inherit !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+      text-decoration: none !important;
+      list-style: none !important;
+      display: block !important;
+      position: static !important;
+      float: none !important;
+      clear: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+      z-index: auto !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      outline: none !important;
+      cursor: auto !important;
+      user-select: auto !important;
+      pointer-events: auto !important;
+    }
+
+    /* Reset specific elements that commonly inherit styles */
+    body.agent-r-active h1,
+    body.agent-r-active h2,
+    body.agent-r-active h3,
+    body.agent-r-active h4,
+    body.agent-r-active h5,
+    body.agent-r-active h6 {
+      all: unset !important;
+      display: block !important;
+      font-weight: inherit !important;
+      font-size: inherit !important;
+      line-height: inherit !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active p {
+      all: unset !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active a {
+      all: unset !important;
+      display: inline !important;
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+
+    body.agent-r-active ul,
+    body.agent-r-active ol {
+      all: unset !important;
+      display: block !important;
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active li {
+      all: unset !important;
+      display: list-item !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active div,
+    body.agent-r-active section,
+    body.agent-r-active article,
+    body.agent-r-active header,
+    body.agent-r-active footer,
+    body.agent-r-active main,
+    body.agent-r-active aside {
+      all: unset !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active span {
+      all: unset !important;
+      display: inline !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active img {
+      all: unset !important;
+      display: inline-block !important;
+      max-width: 100% !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active table {
+      all: unset !important;
+      display: table !important;
+      border-collapse: collapse !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active tr {
+      all: unset !important;
+      display: table-row !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active td,
+    body.agent-r-active th {
+      all: unset !important;
+      display: table-cell !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Now apply Agent R specific styles */
+    body.agent-r-active * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+        /* Reset specific elements that commonly inherit styles */
+    body.agent-r-active h1,
+    body.agent-r-active h2,
+    body.agent-r-active h3,
+    body.agent-r-active h4,
+    body.agent-r-active h5,
+    body.agent-r-active h6 {
+      all: unset !important;
+      display: block !important;
+      font-weight: inherit !important;
+      font-size: inherit !important;
+      line-height: inherit !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active p {
+      all: unset !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active a {
+      all: unset !important;
+      display: inline !important;
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+    
+    body.agent-r-active ul,
+    body.agent-r-active ol {
+      all: unset !important;
+      display: block !important;
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active li {
+      all: unset !important;
+      display: list-item !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active div,
+    body.agent-r-active section,
+    body.agent-r-active article,
+    body.agent-r-active header,
+    body.agent-r-active footer,
+    body.agent-r-active main,
+    body.agent-r-active aside {
+      all: unset !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active span {
+      all: unset !important;
+      display: inline !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active img {
+      all: unset !important;
+      display: inline-block !important;
+      max-width: 100% !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active table {
+      all: unset !important;
+      display: table !important;
+      border-collapse: collapse !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active tr {
+      all: unset !important;
+      display: table-row !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    body.agent-r-active td,
+    body.agent-r-active th {
+      all: unset !important;
+      display: table-cell !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    /* Now apply Agent R specific styles */
+    /* COMPREHENSIVE CSS RESET - Override ALL legacy styles */
+    body.agent-r-active,
+    body.agent-r-active *,
+    body.agent-r-active *::before,
+    body.agent-r-active *::after {
+      all: unset !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: none !important;
+      color: inherit !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+      text-decoration: none !important;
+      list-style: none !important;
+      display: block !important;
+      position: static !important;
+      float: none !important;
+      clear: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+      z-index: auto !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      outline: none !important;
+      cursor: auto !important;
+      user-select: auto !important;
+      pointer-events: auto !important;
+    }
+
+    /* Reset specific elements that commonly inherit styles */
+    body.agent-r-active h1,
+    body.agent-r-active h2,
+    body.agent-r-active h3,
+    body.agent-r-active h4,
+    body.agent-r-active h5,
+    body.agent-r-active h6 {
+      all: unset !important;
+      display: block !important;
+      font-weight: inherit !important;
+      font-size: inherit !important;
+      line-height: inherit !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active p {
+      all: unset !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active a {
+      all: unset !important;
+      display: inline !important;
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+
+    body.agent-r-active ul,
+    body.agent-r-active ol {
+      all: unset !important;
+      display: block !important;
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active li {
+      all: unset !important;
+      display: list-item !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active div,
+    body.agent-r-active section,
+    body.agent-r-active article,
+    body.agent-r-active header,
+    body.agent-r-active footer,
+    body.agent-r-active main,
+    body.agent-r-active aside {
+      all: unset !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active span {
+      all: unset !important;
+      display: inline !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active img {
+      all: unset !important;
+      display: inline-block !important;
+      max-width: 100% !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active table {
+      all: unset !important;
+      display: table !important;
+      border-collapse: collapse !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active tr {
+      all: unset !important;
+      display: table-row !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.agent-r-active td,
+    body.agent-r-active th {
+      all: unset !important;
+      display: table-cell !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Now apply Agent R specific styles */
+    body.agent-r-active * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      background: #ffffff !important;
+      padding: 40px 0;
+    }
+    
+    body.agent-r-active .agent-r-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #0a0a0a !important;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+      position: relative;
+      color: #e0e0e0 !important;
+    }
+    
+    body.agent-r-active .mono {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+    
+    /* Animations */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    body.agent-r-active .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+    
+    body.agent-r-active .blink {
+      animation: blink 3s infinite;
+    }
+    
+    /* Agent R Header */
+    body.agent-r-active .agent-r-header {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      margin: -20px -20px 40px -20px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    body.agent-r-active .scanning-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(70, 197, 230, 0.03) 2px, rgba(70, 197, 230, 0.03) 4px);
+      pointer-events: none;
+    }
+    
+    body.agent-r-active .agent-logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #abcf37, #7fb82a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(171, 207, 55, 0.3);
+      font-weight: 900;
+      font-size: 32px;
+      color: #0a0a0a;
+    }
+    
+    body.agent-r-active .clearance-dot {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+    }
+    
+    body.agent-r-active .clearance-dot.active {
+      background: #abcf37;
+    }
+    
+    body.agent-r-active .clearance-dot.inactive {
+      background: #666;
+    }
+    
+    body.agent-r-active .mission-brief-box {
+      border: 1px solid #333;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      position: relative;
+    }
+    
+    body.agent-r-active .corner-accent {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #abcf37;
+    }
+    
+    body.agent-r-active .corner-accent.top-left {
+      top: -1px;
+      left: -1px;
+      border-right: none;
+      border-bottom: none;
+    }
+    
+    body.agent-r-active .corner-accent.top-right {
+      top: -1px;
+      right: -1px;
+      border-left: none;
+      border-bottom: none;
+    }
+    
+    body.agent-r-active .corner-accent.bottom-left {
+      bottom: -1px;
+      left: -1px;
+      border-right: none;
+      border-top: none;
+    }
+    
+    body.agent-r-active .corner-accent.bottom-right {
+      bottom: -1px;
+      right: -1px;
+      border-left: none;
+      border-top: none;
+    }
+    
+    /* Intel Box - Dark Theme */
+    body.agent-r-active .intel-box {
+      background: #1a1a1a !important;
+      border: 1px solid #333 !important;
+      padding: 30px;
+      margin-bottom: 30px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5) !important;
+      color: #e0e0e0 !important;
+    }
+    
+    body.agent-r-active .intel-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: #46c5e6;
+    }
+    
+    body.agent-r-active .intel-box.metadata-box {
+      padding: 15px 30px;
+      border-left-color: #46c5e6;
+    }
+    
+    body.agent-r-active .classified-badge {
+      display: inline-block;
+      background: #ff4444;
+      color: white;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    /* Agent R CTA */
+    body.agent-r-active .agent-r-cta {
+      background: #0a0a0a !important;
+      padding: 50px;
+      text-align: center;
+      margin: 40px -20px;
+      border-top: 2px solid #abcf37;
+      border-bottom: 2px solid #abcf37;
+      position: relative;
+    }
+    
+    body.agent-r-active .agent-r-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(171, 207, 55, 0.02) 100px, rgba(171, 207, 55, 0.02) 101px);
+      pointer-events: none;
+    }
+    
+    body.agent-r-active .agent-r-cta h2 {
+      color: #46c5e6 !important;
+      font-size: 36px;
+      margin-bottom: 15px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    
+    body.agent-r-active .agent-r-cta p {
+      color: #ccc !important;
+      font-size: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    body.agent-r-active .agent-r-cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 35px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    body.agent-r-active .agent-r-cta-primary {
+      background: linear-gradient(135deg, #abcf37, #7fb82a) !important;
+      color: #0a0a0a !important;
+      padding: 18px 40px;
+      text-decoration: none;
+      font-weight: 700 !important;
+      font-size: 16px;
+      display: inline-block;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(171, 207, 55, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    body.agent-r-active .agent-r-cta-secondary {
+      background: transparent !important;
+      color: #46c5e6 !important;
+      padding: 18px 40px;
+      text-decoration: none;
+      font-weight: 700 !important;
+      font-size: 16px;
+      border: 2px solid #46c5e6 !important;
+      display: inline-block;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(70, 197, 230, 0.2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Agent R Footer */
+    body.agent-r-active .agent-r-footer {
+      text-align: center;
+      padding: 30px;
+      background: #0a0a0a !important;
+      color: #666;
+      margin: 40px -20px -20px -20px;
+      border-top: 1px solid #333;
+    }
+    
+    /* Agent R content styling */
+    body.agent-r-active h1 {
+      color: white !important;
+      font-size: 42px !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+      margin-bottom: 15px !important;
+      letter-spacing: -1px !important;
+    }
+    
+    body.agent-r-active .post-content {
+      color: #e0e0e0 !important;
+      background: #0a0a0a !important;
+    }
+    
+    body.agent-r-active .post-content h2 {
+      font-size: 28px;
+      color: #46c5e6 !important;
+      margin: 30px 0 20px 0;
+      font-weight: 700;
+    }
+    
+    body.agent-r-active .post-content h3 {
+      font-size: 22px;
+      color: #46c5e6 !important;
+      margin: 25px 0 15px 0;
+      font-weight: 600;
+    }
+    
+    /* Tables in Dark Mode */
+    body.agent-r-active table {
+      background: #151515 !important;
+      color: #e0e0e0 !important;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    body.agent-r-active table th {
+      background: #333 !important;
+      color: white !important;
+      border: 1px solid #444 !important;
+      padding: 15px;
+      text-align: left;
+    }
+    
+    body.agent-r-active table td {
+      border: 1px solid #444 !important;
+      color: #ccc !important;
+      padding: 15px;
+    }
+    
+    /* Links and other content */
+    body.agent-r-active .post-content a {
+      color: #46c5e6 !important;
+    }
+    
+    body.agent-r-active .post-content ul,
+    body.agent-r-active .post-content ol {
+      color: #e0e0e0;
+    }
+    
+    /* Tags styling */
+    body.agent-r-active .intel-box.tags-box a {
+      background: #333 !important;
+      color: #46c5e6 !important;
+      padding: 5px 15px;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      margin: 5px;
+      border: 1px solid #444;
+    }
+  </style>
+  {% endif %}
+  
+  <style>
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+  </style>
+{% endblock template_stylesheets %}
+
+{% block header %}
+  {% if is_agent_r != true %}
+    {% global_partial path='./partials/header-new.html' %}
+  {% endif %}
+{% endblock header %}
+
+{% block body %}
+{% if is_agent_r == true %}
+<body class="agent-r-active">
+{% endif %}
+
+<main id="main-content" class="blog-post">
+  
+  {% if is_agent_r == true %}
+    {# Agent R Version #}
+    <div class="agent-r-container">
+      
+      {# Agent R Header #}
+      <header class="agent-r-header">
+        <div class="scanning-grid"></div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <div class="agent-logo">R</div>
+            <div>
+              <p class="mono" style="color: #46c5e6; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;">Intelligence Division</p>
+              <h2 style="color: white; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">AGENT R</h2>
+            </div>
+          </div>
+          
+          <div style="text-align: right;">
+            <p class="mono" style="color: #666; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">Security Clearance Required</p>
+            <div style="display: flex; gap: 5px; justify-content: flex-end;">
+              <span class="clearance-dot active"></span>
+              <span class="clearance-dot active"></span>
+              <span class="clearance-dot active"></span>
+              <span class="clearance-dot {% if widget_data.clearance_level.value == '4' or widget_data.clearance_level.value == '5' %}active{% else %}inactive{% endif %}"></span>
+              <span class="clearance-dot {% if widget_data.clearance_level.value == '5' %}active{% else %}inactive{% endif %}"></span>
+            </div>
+            <p class="mono" style="color: #abcf37; font-size: 11px; letter-spacing: 1px; margin-top: 5px;">
+              LEVEL {{ widget_data.clearance_level.value }} ACCESS
+            </p>
+          </div>
+        </div>
+        
+        <div class="mission-brief-box">
+          <div class="corner-accent top-left"></div>
+          <div class="corner-accent top-right"></div>
+          <div class="corner-accent bottom-left"></div>
+          <div class="corner-accent bottom-right"></div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <p class="mono" style="color: #abcf37; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">
+              Mission Brief #{{ widget_data.mission_number.value }}
+            </p>
+            <p class="mono {% if widget_data.urgent_status.value %}blink{% else %}pulse{% endif %}" style="color: #9b59b6; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">
+              ● {{ widget_data.status_text.value }}
+            </p>
+          </div>
+          
+          <h1>{{ content.name }}</h1>
+          {% if widget_data.subtitle.value %}
+<span style="display: block; color: {% if widget_data.subtitle_color.value == 'blue' %}#46c5e6{% elif widget_data.subtitle_color.value == 'red' %}#ff4444{% elif widget_data.subtitle_color.value == 'green' %}#abcf37{% elif widget_data.subtitle_color.value == 'orange' %}#ff9900{% elif widget_data.subtitle_color.value == 'purple' %}#9b59b6{% else %}#46c5e6{% endif %}; font-size: 24px; font-weight: 400; margin-top: 10px;">
+    {{ widget_data.subtitle.value }}
+</span>
+          {% endif %}
+          
+          {% if widget_data.description_line.value %}
+<p style="color: {% if widget_data.description_color.value == 'grey' %}#999{% elif widget_data.description_color.value == 'blue' %}#46c5e6{% elif widget_data.description_color.value == 'red' %}#ff4444{% elif widget_data.description_color.value == 'green' %}#abcf37{% elif widget_data.description_color.value == 'white' %}#fff{% else %}#999{% endif %}; font-size: 16px; line-height: 1.6; margin-top: 15px;">
+    {{ widget_data.description_line.value }}
+</p>
+          {% elif content.meta_description %}
+          <p style="color: #999; font-size: 16px; line-height: 1.6; margin-top: 15px;">
+            {{ content.meta_description }}
+          </p>
+          {% endif %}
+        </div>
+        
+        <div style="display: flex; gap: 30px; margin-top: 25px; padding-top: 25px; border-top: 1px solid #333;">
+          <div>
+            <p class="mono" style="color: #666; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;">Priority</p>
+            <p style="color: {% if widget_data.priority_level.value == 'EXTREME' %}#ff4444{% elif widget_data.priority_level.value == 'CRITICAL' %}#ff9900{% else %}#46c5e6{% endif %}; font-size: 14px; font-weight: 600;">
+              {{ widget_data.priority_level.value }}
+            </p>
+          </div>
+          <div>
+            <p class="mono" style="color: #666; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;">Category</p>
+            <p style="color: #46c5e6; font-size: 14px; font-weight: 600;">
+              {{ widget_data.category.value }}
+            </p>
+          </div>
+          <div>
+            <p class="mono" style="color: #666; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;">Read Time</p>
+            <p style="color: #abcf37; font-size: 14px; font-weight: 600;">
+              {{ widget_data.read_time.value }}
+            </p>
+          </div>
+        </div>
+      </header>
+      
+      {# Agent R Content #}
+      <article>
+        <div class="intel-box metadata-box" style="margin-bottom: 30px; padding: 15px 30px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="mono" style="color: #666; font-size: 12px;">OPERATIVE: </span>
+              <a href="{{ blog_author_url(group.id, content.blog_post_author.slug) }}" rel="author" style="color: #46c5e6; font-weight: 600; text-decoration: none;">
+                {{ content.blog_post_author.display_name }}
+              </a>
+            </div>
+            <div>
+              <span class="mono" style="color: #666; font-size: 12px;">TRANSMISSION DATE: </span>
+              <time style="color: #46c5e6; font-weight: 600;">
+                {{ widget_data.transmission_date.value|default(format_datetime(content.updated, "MMMM d, yyyy", "America/New_York", "en")|upper) }}
+              </time>
+            </div>
+          </div>
+        </div>
+        
+        <div class="post-content agent-r-content">
+          {{ content.post_body }}
+        </div>
+        
+        {# Agent R CTA Section #}
+        <div class="agent-r-cta">
+          <h2>{{ widget_data.cta_headline.value }}</h2>
+          <p>{{ widget_data.cta_subheadline.value }}</p>
+          
+          <div class="agent-r-cta-buttons">
+            <a href="{{ widget_data.cta_primary_url.value }}" class="agent-r-cta-primary">
+              {{ widget_data.cta_primary_text.value }}
+            </a>
+            <a href="{{ widget_data.cta_secondary_url.value }}" class="agent-r-cta-secondary">
+              {{ widget_data.cta_secondary_text.value }}
+            </a>
+          </div>
+        </div>
+        
+        {# Tags for Agent R #}
+        {% if content.tag_list %}
+        <div class="intel-box tags-box">
+          <p class="mono" style="color: #666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">CLASSIFICATION TAGS:</p>
+          <div>
+          {% for tag in content.tag_list %}
+            <a href="{{ blog_tag_url(group.id, tag.slug) }}" rel="tag">
+              {{ tag.name }}
+            </a>
+          {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </article>
+      
+      {# Agent R Footer #}
+      <div class="agent-r-footer">
+        <p class="mono" style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">End Transmission</p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <span style="width: 30px; height: 30px; background: linear-gradient(135deg, #abcf37, #7fb82a); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #0a0a0a;">R</span>
+          <span style="font-size: 14px; color: #999;">Agent R • Marketing Intelligence Division</span>
+        </div>
+        <p style="font-size: 12px; color: #666; margin-top: 15px;">© 2025 The Pedowitz Group. Classification Level {{ widget_data.clearance_level.value }}.</p>
+      </div>
+      
+    </div>
+    
+  {% else %}
+    {# Standard TPG Blog Version #}
+    <div class="body-container-blog-post">
+      <article class="single-blog-post">
+        
+        <div class="banner">
+          <div class="main-container">
+            <h1 class="post-title">{{content.name}}</h1>  
+          </div>  
+        </div>
+        
+        <div class="main-container single-post-body" id="article">
+          
+          <div class="blog-post-meta">
+            {{ format_datetime(content.updated, "MMMM d, yyyy", "America/New_York", "en") }}
+            
+            {% if content.tag_list %}
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="tags">
+              {% for tag in content.tag_list %}
+                <a href="{{ blog_tag_url(group.id, tag.slug) }}" class="tag-link">{{ tag.name }}</a>
+                {% if !loop.last %}, {%endif%}
+              {% endfor %}
+            </span>
+            {% endif %}
+          </div>
+          
+          <div class="blog-post__author">
+            <span class="blog-post__author-name">{{ content.blog_post_author.display_name }}</span>
+            <br>
+            <br>
+          </div>
+          
+          <div class="post-content">{{ content.post_body }}</div>
+          
+          <div class="social-share">
+            <h5 class="social-title regular-font">Share Post</h5>
+            <div class="social-links">
+              <a class="social-share-btn tw" href="https://twitter.com/share?text={{ page_meta.name }}&amp;url={{content.absolute_url}}"  target="_blank" title="Tweet">
+                <i class="fa-brands fa-twitter"></i>
+              </a> 
+              <a class="social-share-btn lnk" href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{content.absolute_url}}&amp;title={{ page_meta.name }}" target="_blank" title="Share on LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a class="social-share-btn email" href="mailto:?subject={{ page_meta.name }}&amp;body=Link:%20{{ content.absolute_url }}" title="Share by Email" target="_blank">
+                <i class="fa fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+          
+        </div>
+      </article>
+    </div>
+  {% endif %}
+  
+</main>
+
+{% if is_agent_r == true %}
+</body>
+{% endif %}
+
+{# Schema Markup - Works for both versions #}
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[{
+    "@type":"Article",
+    "@id":"{{ content.url }}/#article",
+    "isPartOf":{ "@id":"{{ content.url }}"},
+    "author":{
+      "@type":"Person",
+      "name":"{{ content.blog_post_author.display_name|escapejs }}",
+      "url": "{{ group.absolute_url }}/author/{{ content.blog_post_author.slug }}",
+      "@id":"https://www.pedowitzgroup.com/#/schema/person/"
+    },
+    "headline":"{{ content.title|escapejs }}",
+    "publisher":{ 
+      "@type":"Organization",
+      "@id":"https://www.pedowitzgroup.com/#organization",
+      "name":"The Pedowitz Group"
+    },
+    "datePublished":" {{ content.updated|datetimeformat('%m/%d/%Y') }}",
+    "dateModified":"{{ content.updated|datetimeformat('%m/%d/%Y') }}",
+    "mainEntityOfPage": "{{ content.url }}",
+    "image": "{{ content.featured_image }}",
+    "thumbnailUrl":"{{ content.featured_image }}",
+    "articleSection":["Resources", "{{ content.tag_list[0] }}"],
+    "inLanguage":"en-US"
+  }]
+}
+</script>
+
+{# Related posts - Shows for both versions #}
+{% if is_agent_r != true %}
+<div class="dnd-section blog-related-posts blog-listing">
+  <div class="row-fluid">
+    <h2 class="upper">You May Also Like...</h2>
+    
+    <div class="blog-wrap">
+      {% macro related_posts(content, count, total) %}
+        <article class="article blog-post" aria-label=" {{ content.name }}" id="{{ content.name|lower|replace(' ','')|replace('$','')|replace(",","")|replace("#","") }}">
+          <div class="blog-content">
+            <div class="blog-image-div">
+              {% if content.featured_image %}
+              <a href="{{ content.absolute_url }}">
+                <img src="{{ content.featured_image }}" alt="{{ content.name|escape }}" class="blog-image" loading="lazy" width="420" height="220" />
+                <span class="visually-hidden">{{ content.name }}</span>
+              </a>  
+              {% endif %}
+            </div>
+            
+            <div class="blog-text">
+              <a href="{{ content.absolute_url }}"><h3>{{ content.name }}</h3></a>
+              {% if content.tag_list %}
+              <div class="post-tags">
+                {% for tag in content.tag_list %}
+                  <a class="tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>{% if !loop.last %}, {%endif%}
+                {% endfor %}
+              </div>
+              {% endif %}
+              <div class="blurb"><a href="{{ content.absolute_url }}">{{ content.post_list_content|truncatehtml(100)|striptags|safe }}</a></div>
+            </div>
+          </div>
+          
+          <div class="button arrow">
+            <a href="{{ content.absolute_url }}"><span>Read More</span></a>
+          </div>
+        </article>
+      {% endmacro %}
+      {% related_blog_posts limit=3, no_wrapper=True, post_formatter="related_posts"  %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% endblock body %}
